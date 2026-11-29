@@ -64,7 +64,7 @@ if [ "$PWD" = "$HOME" ]; then
 	system_info
 	zpool_status
 	dotfiles_status
-	auto_make
+	#auto_make
 	resume_screen
 	resume_tmux
 fi
