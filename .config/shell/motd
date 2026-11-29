@@ -50,9 +50,8 @@ resume_tmux() {
     _hasCmd tmux && \
     [[ "$TERM_PROGRAM" != "vscode" ]] && \
     [[ -z "$TMUX" ]] && \
-    tmux has-session -t "$session" 2>/dev/null && \
     [ -z "$(tmux list-clients -t "$session" -F '#{client_name}' 2>/dev/null)" ] && \
-    tmux attach -t "$session"
+    tmux new-session -A -s "${session}"
 }
 
 auto_make() {
