@@ -22,6 +22,9 @@ set linebreak
 syntax enable
 
 filetype plugin on
+set mouse=a
+set autoread
+autocmd FocusGained,BufEnter * checktime
 
 set noerrorbells
 

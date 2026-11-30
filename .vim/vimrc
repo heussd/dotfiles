@@ -39,6 +39,9 @@ syntax enable
 set nocompatible
 filetype plugin on
 
+set mouse=a
+set autoread
+autocmd FocusGained,BufEnter * checktime
 
 
 " Neocomplete
