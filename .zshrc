@@ -64,3 +64,5 @@ fpath+=$HOME/.zsh/pure
 
 autoload -U promptinit; promptinit
 prompt pure
+
+compdef '_files -W "$HOME/.config/once.d/" -g "*"' once

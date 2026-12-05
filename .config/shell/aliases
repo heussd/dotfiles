@@ -50,6 +50,7 @@ alias .f='dotfiles'
 alias home='make -f "$HOME/Makefile"'
 alias .fe='.fcfg vim -c "GFiles"; .fcfg git status;'
 
+once() { for f; do echo "$f"; sh "$HOME/.config/once.d/$f"; done }
 
 
 # Third party commands
