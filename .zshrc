@@ -59,6 +59,7 @@ bindkey -e
 bindkey '[C' forward-word
 bindkey '[D' backward-word
 
+bindkey -M emacs '^[[3~' delete-char
 
 fpath+=$HOME/.zsh/pure
 
