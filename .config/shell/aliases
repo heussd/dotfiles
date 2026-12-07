@@ -161,5 +161,3 @@ alias lgit='lazygit'
 alias ldocker='lazydocker'
 
 alias brew-zap='HOMEBREW_NO_SUDO=0; brew remove --zap --force'
-
-_isMacOS && [ -z "$XDG_CONFIG_HOME" ] && export XDG_CONFIG_HOME=$HOME/.config

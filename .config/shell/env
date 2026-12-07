@@ -18,6 +18,8 @@ export PATH=$GEM_HOME/bin:$PATH
 export PATH="$PATH:$HOME/.local/bin/"
 export PATH="$PATH:$HOME/.scripts/"
 
+[ -z "$XDG_CONFIG_HOME" ] && export XDG_CONFIG_HOME="$HOME/.config"
+
 export TH_PROJECTS_FOLDER="$HOME/Developer"
 
 export EDITOR='vim'
