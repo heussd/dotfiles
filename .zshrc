@@ -61,6 +61,10 @@ bindkey '[D' backward-word
 
 bindkey -M emacs '^[[3~' delete-char
 
+setopt SHARE_HISTORY
+HISTSIZE=10000
+SAVEHIST=10000
+
 fpath+=$HOME/.zsh/pure
 
 autoload -U promptinit; promptinit
