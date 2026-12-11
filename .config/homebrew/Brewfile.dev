@@ -10,6 +10,7 @@ brew "yq"
 cask "claude-code"
 cask "copilot-cli"
 brew "opencode"
+brew "can1357/tap/omp", trusted: true
 
 
 brew "uv"
