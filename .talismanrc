@@ -1,1 +1,9 @@
 threshold: medium
+custom_severities:
+- detector: Base64Content
+  severity: low
+
+fileignoreconfig:
+- filename: .config/once.d/darwin-terminal.sh
+  checksum: be4e67b5081d613dd6d036edd4a85191f15f9fafece7158e3948c57ee81b8af5
+  version: ""
