@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -t 0 ]; then
+	fm respond "$*"
+else
+	fm respond "$* $(cat)"
+fi
