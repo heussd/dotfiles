@@ -34,18 +34,18 @@ repos:
 
   # secrets (much better coverage than detect-private-key)
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: v8.30.0
     hooks:
       - id: gitleaks
 
   # shell: lint + format
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.11.0.1-1
     hooks:
       - id: shellcheck
         args: [--severity=warning]
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         #args: [-i, "2", -ci, -w, -sr, -bn]
@@ -58,17 +58,27 @@ repos:
 
   # yaml style
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.37.1
+    rev: v1.38.0
     hooks:
       - id: yamllint
         args: [-d, "{extends: relaxed, rules: {line-length: disable}}"]
+        language: python
+        types: [file, yaml]
 
   # markdown
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.45.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint
         args: [--fix, --disable, MD013, MD033]
+
+  # zsh
+  - repo: https://github.com/afadesigns/zshellcheck
+    rev: v1.8.0
+    hooks:
+    -   id: zshellcheck
+        args: [-fix, -unsafe-fixes]
+        files: '(\.zsh|\.zshrc|\.zshenv|\.zprofile|\.zlogin|\.zlogout)$'
 
   # conventional commit messages (optional)
   # - repo: https://github.com/compilerla/commitizen
@@ -80,11 +90,6 @@ repos:
   # local hooks: no extra repos needed, they use tools you already have installed
   - repo: local
     hooks:
-      - id: zsh-syntax
-        name: zsh -n (syntax check)
-        language: system
-        entry: zsh -n
-        files: '(\.zsh|\.zshrc|\.zshenv|\.zprofile)$'
       - id: brew-bundle-check
         name: Brewfile syntax
         language: system
