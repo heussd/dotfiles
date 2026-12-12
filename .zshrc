@@ -22,12 +22,8 @@ fi
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 
 autoload -Uz compinit
-# shellcheck disable=SC1009,SC1036,SC1073
-if [[ -n $HOME/.zcompdump(#qNmh-24) ]]; then
-  compinit -C
-else
-  compinit
-fi
+
+compinit
 
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 
@@ -54,13 +50,14 @@ bindkey '[D' backward-word
 
 bindkey -M emacs '^[[3~' delete-char
 
-setopt SHARE_HISTORY
+setopt INC_APPEND_HISTORY
+setopt HIST_IGNORE_SPACE
 HISTSIZE=10000
 SAVEHIST=10000
 
 fpath+=$HOME/.zsh/pure
 
-autoload -U promptinit
+autoload -z -U promptinit
 promptinit
 prompt pure
 
