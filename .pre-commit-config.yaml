@@ -1,27 +1,93 @@
+minimum_pre_commit_version: "3.0.0"
+default_install_hook_types: [pre-commit, commit-msg]
+fail_fast: false
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      - id: check-shebang-scripts-are-executable
+      # safety / repo hygiene
       - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      # scripts
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs
+      # formatting
       - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
       - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
       - id: check-yaml
       - id: check-toml
       - id: check-xml
       - id: check-json
-      - id: detect-private-key
+        exclude: '(\.jsonc$|/(Code|zed)/.*settings\.json$)'   # JSONC has comments
       - id: pretty-format-json
-        args: ["--autofix"]
+        args: [--autofix, --indent=2, --no-sort-keys]
+        exclude: '(\.jsonc$|/(Code|zed)/.*settings\.json$)'
+
+  # secrets (much better coverage than detect-private-key)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # shell: lint + format
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.10.0.1
+    rev: v0.11.0.1
     hooks:
       - id: shellcheck
-        args: [--rcfile=.config/shellcheckrc]
-  - repo: https://github.com/thoughtworks/talisman
-    rev: "v1.32.2" # Update me!
+        args: [--severity=warning]
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.14.1-1
     hooks:
-      # both pre-commit and pre-push supported
-      # -   id: talisman-push
-      - id: talisman-commit
-        exclude: '(\.bashrc|\.bash_profile|\.zshenv|\.zshrc)$'
+      - id: shfmt
+        #args: [-i, "2", -ci, -w, -sr, -bn]
+
+  # spelling in code/comments/docs
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+
+  # yaml style
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.37.1
+    hooks:
+      - id: yamllint
+        args: [-d, "{extends: relaxed, rules: {line-length: disable}}"]
+
+  # markdown
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.45.0
+    hooks:
+      - id: markdownlint
+        args: [--fix, --disable, MD013, MD033]
+
+  # conventional commit messages (optional)
+  # - repo: https://github.com/compilerla/commitizen
+  #   rev: v4.9.1
+  #   hooks:
+  #     - id: commitizen
+  #       stages: [commit-msg]
+
+  # local hooks: no extra repos needed, they use tools you already have installed
+  - repo: local
+    hooks:
+      - id: zsh-syntax
+        name: zsh -n (syntax check)
+        language: system
+        entry: zsh -n
+        files: '(\.zsh|\.zshrc|\.zshenv|\.zprofile)$'
+      - id: brew-bundle-check
+        name: Brewfile syntax
+        language: system
+        entry: ruby -c
+        files: '(^|/)Brewfile.*$'
+        pass_filenames: true
