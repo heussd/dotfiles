@@ -1,7 +1,7 @@
 vim9script
 
 var options = {
-    completor: {
+    completor: { " spellchecker:disable-line
     	alwaysOn: true,
     	shuffleEqualPriority: true,
     	postfixHighlight: true

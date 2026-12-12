@@ -8,9 +8,9 @@ if [ ! -f "$file" ]; then
   exit 1
 fi
 
-case "$(uname -s 2>/dev/null)" in
+case "$(uname -s 2> /dev/null)" in
   Darwin) mtime=$(stat -f '%m' "$file") ;;
-  Linux)  mtime=$(stat -c '%Y' "$file") ;;
+  Linux) mtime=$(stat -c '%Y' "$file") ;;
   *)
     printf '?\n'
     printf 'fetch_head_age.sh: unsupported operating system\n' >&2

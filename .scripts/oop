@@ -10,22 +10,22 @@ set -o nounset
 
 gitops="git "
 if [ "$PWD" = "$HOME" ]; then
-	gitops="git --git-dir=$HOME/.dotfiles-bare-repo/ --work-tree=$HOME"
+  gitops="git --git-dir=$HOME/.dotfiles-bare-repo/ --work-tree=$HOME"
 fi
 
 remoteName=$(eval "$gitops" remote -v | head -n 1 | awk '{print $1}')
 
 remoteUrl=$(eval "$gitops" remote get-url --push "$remoteName")
-remoteUrl=$(echo "$remoteUrl" | awk -F "@" '{print $2}') # Remove @ prefix
+remoteUrl=$(echo "$remoteUrl" | awk -F "@" '{print $2}')       # Remove @ prefix
 remoteUrl=$(echo "$remoteUrl" | awk -F ":" '{print $1"\/"$2}') # Replace : with slash
-remoteUrl=${remoteUrl/.git/} # Remove trailing ".git"
-remoteUrl="https://$remoteUrl" # Add protocol
+remoteUrl=${remoteUrl/.git/}                                   # Remove trailing ".git"
+remoteUrl="https://$remoteUrl"                                 # Add protocol
 
 case "$remoteUrl" in
-	*gitlab.com*)
-		remoteUrl="${remoteUrl}/-/pipelines/"
-		;;
-	*)
+  *gitlab.com*)
+    remoteUrl="${remoteUrl}/-/pipelines/"
+    ;;
+  *) ;;
 esac
 
 open "$remoteUrl"

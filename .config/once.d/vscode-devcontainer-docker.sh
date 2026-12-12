@@ -10,5 +10,5 @@ updated=$(jq -e '
 		"dev.containers.dockerPath": "docker",
 		"dev.containers.dockerComposePath": "docker-compose"
 	}
-' "$settings") &&
-	printf '%s\n' "$updated" > "$settings"
+' "$settings") \
+  && printf '%s\n' "$updated" > "$settings"

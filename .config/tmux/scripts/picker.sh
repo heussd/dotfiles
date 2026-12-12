@@ -15,8 +15,8 @@ list() {
   pane='#{pane_id}	pane	    #[p]#{session_name}:#{window_index}.#{pane_index}#[r] #{pane_current_command}  #{pane_current_path}#{?pane_active, *,}'
   case "$mode" in
     sessions) tmux list-sessions -F "$sess" ;;
-    windows)  tmux list-windows -a -F "$win" ;;
-    panes)    tmux list-panes -a -F "$pane" ;;
+    windows) tmux list-windows -a -F "$win" ;;
+    panes) tmux list-panes -a -F "$pane" ;;
     *)
       tmux list-sessions -F '#{session_id}' | while read -r s; do
         tmux list-sessions -f "#{==:#{session_id},$s}" -F "$sess"
@@ -24,9 +24,10 @@ list() {
           tmux display -p -t "$w" "$win"
           tmux list-panes -t "$w" -F "$pane"
         done
-      done ;;
+      done
+      ;;
   esac | sed -e "s|$HOME|~|g" \
-             -e $'s/#\\[s\\]/\033[1;34m/; s/#\\[w\\]/\033[33m/; s/#\\[p\\]/\033[90m/; s/#\\[r\\]/\033[0m/'
+    -e $'s/#\\[s\\]/\033[1;34m/; s/#\\[w\\]/\033[33m/; s/#\\[p\\]/\033[90m/; s/#\\[r\\]/\033[0m/'
 }
 
 jump() {
@@ -34,15 +35,18 @@ jump() {
   tmux switch-client -t "$id"
   case "$id" in
     @*) tmux select-window -t "$id" ;;
-    %*) tmux select-window -t "$id"; tmux select-pane -t "$id" ;;
+    %*)
+      tmux select-window -t "$id"
+      tmux select-pane -t "$id"
+      ;;
   esac
 }
 
 kill() {
   case "$1" in
     \$*) tmux kill-session -t "$1" ;;
-    @*)  tmux kill-window -t "$1" ;;
-    %*)  tmux kill-pane -t "$1" ;;
+    @*) tmux kill-window -t "$1" ;;
+    %*) tmux kill-pane -t "$1" ;;
   esac
 }
 
@@ -51,9 +55,18 @@ preview() {
 }
 
 case "$1" in
-  list)    list "$2"; exit ;;
-  kill)    kill "$2"; exit ;;
-  preview) preview "$2"; exit ;;
+  list)
+    list "$2"
+    exit
+    ;;
+  kill)
+    kill "$2"
+    exit
+    ;;
+  preview)
+    preview "$2"
+    exit
+    ;;
 esac
 
 out=$(list all | fzf --ansi --reverse --no-sort --exact \
@@ -69,14 +82,14 @@ out=$(list all | fzf --ansi --reverse --no-sort --exact \
   --bind "ctrl-a:change-prompt(all> )+reload('$self' list all)" \
   --bind "ctrl-x:execute-silent('$self' kill {1})+reload('$self' list all)+change-prompt(all> )")
 
-query=$(sed -n 1p <<<"$out")
-key=$(sed -n 2p <<<"$out")
-sel=$(sed -n 3p <<<"$out" | cut -f1)
+query=$(sed -n 1p <<< "$out")
+key=$(sed -n 2p <<< "$out")
+sel=$(sed -n 3p <<< "$out" | cut -f1)
 
-if [[ "$key" == ctrl-n ]]; then
-  [[ -n "$query" ]] || exit 0
-  tmux has-session -t "=$query" 2>/dev/null || tmux new-session -d -s "$query" -c "$HOME"
+if [[ $key == ctrl-n ]]; then
+  [[ -n $query ]] || exit 0
+  tmux has-session -t "=$query" 2> /dev/null || tmux new-session -d -s "$query" -c "$HOME"
   tmux switch-client -t "=$query"
-elif [[ -n "$sel" ]]; then
+elif [[ -n $sel ]]; then
   jump "$sel"
 fi

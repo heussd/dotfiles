@@ -39,7 +39,7 @@ function get_window_under_mouse()
       dragging_win = get_window_under_mouse()
       drag_event:start()
     else
-      draggin_win = nil
+      dragging_win = nil
       drag_event:stop()
     end
   end)

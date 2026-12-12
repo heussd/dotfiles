@@ -4,14 +4,12 @@
 conf="$HOME/.config/kitty/readability.conf"
 temp="$TMPDIR/readability.conf"
 
-
 firstline=$(cat "$conf" | head -n 1)
 
-
 if [[ "$firstline" == \#* ]]; then
-	cat "$conf" | cut -c 2- > "$temp"
+  cat "$conf" | cut -c 2- > "$temp"
 else
-	cat "$conf" | sed 's/^/#/' > "$temp"
+  cat "$conf" | sed 's/^/#/' > "$temp"
 fi
 
 mv "$temp" "$conf"

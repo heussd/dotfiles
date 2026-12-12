@@ -4,6 +4,5 @@ WORKFLOWS=$TH_PROJECTS_FOLDER/awesome-github-workflows
 
 workflow=$(find "$WORKFLOWS" -iname "*.yml" | fzf)
 
-
 mkdir -p .github/workflows > /dev/null
 cp "$workflow" .github/workflows/

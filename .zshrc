@@ -7,17 +7,14 @@ source ~/.config/shell/aliases
 source ~/.container-aliases
 source ~/.config/shell/motd
 
-
-
 # https://mijndertstuij.nl/posts/life-is-too-short-for-a-slow-terminal/
 source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 #`source ~/.zsh/zsh-completions/zsh-completions.plugin.zsh
 source ~/.zsh/zsh-fzf-history-search/zsh-fzf-history-search.zsh
 
-
 if [[ -n $HOMEBREW_PREFIX ]]; then
-     FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$FPATH
+  FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$FPATH
 fi
 
 # Case insensitive matching
@@ -32,26 +29,22 @@ else
   compinit
 fi
 
-
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
 
-
-bindkey '^[[A'  up-line-or-beginning-search    # Arrow up
-bindkey '^[OA'  up-line-or-beginning-search
-bindkey '^[[B'  down-line-or-beginning-search  # Arrow down
-bindkey '^[OB'  down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search # Arrow up
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search # Arrow down
+bindkey '^[OB' down-line-or-beginning-search
 
 bindkey "^[[1;3C" forward-word
 bindkey "^[[1;3D" backward-word
 
-
 _hasFile ~/.fzf.zsh && source ~/.fzf.zsh
 export FZF_COMPLETION_OPTS="--preview 'bat --style=numbers --color=always --line-range :500 {}'"
 export FZF_COMPLETION_TRIGGER='**'
-
 
 # Alt Arrow to move by word
 # https://stackoverflow.com/questions/12382499/looking-for-altleftarrowkey-solution-in-zsh#16411270
@@ -67,7 +60,8 @@ SAVEHIST=10000
 
 fpath+=$HOME/.zsh/pure
 
-autoload -U promptinit; promptinit
+autoload -U promptinit
+promptinit
 prompt pure
 
 compdef '_files -W "$HOME/.config/once.d/" -g "*"' once

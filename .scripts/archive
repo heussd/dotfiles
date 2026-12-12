@@ -4,47 +4,45 @@
 SHASUMS="shasums.txt"
 
 die() {
-	echo "$1"
-	echo "Cannot continue, terminating..."
-	exit 1
+  echo "$1"
+  echo "Cannot continue, terminating..."
+  exit 1
 }
 shaverify() {
-	[ ! -e $SHASUMS ] && return 0
-	echo "Verifying using shasums..."
-	shasum --check $SHASUMS || return 1
+  [ ! -e $SHASUMS ] && return 0
+  echo "Verifying using shasums..."
+  shasum --check $SHASUMS || return 1
 }
 szverify() {
-	for i in *.7z; do
-		[ ! -e "$i" ] && break;
-		7z t "$i" || return 1;
-	done
+  for i in *.7z; do
+    [ ! -e "$i" ] && break
+    7z t "$i" || return 1
+  done
 }
 archive() {
-	[ -z "$1" ] && return 0
-	[ ! -e "$1" ] && return 1
-	newarchive=${1%%/}
-	newarchive="${newarchive%%/)}.7z"
-	#newarchive="`date +%Y` ${newarchive%%/)}.7z"
-	[ -e "$newarchive" ] && echo "$newarchive already exists" && return 0
-	echo "Archiving $1..."
-	7z a -mx9 -t7z -xr!.DS_Store "$newarchive" "$1" || return 1
-	#SetFile -a L "$newarchive"
-    shasum "$newarchive" >> $SHASUMS
+  [ -z "$1" ] && return 0
+  [ ! -e "$1" ] && return 1
+  newarchive=${1%%/}
+  newarchive="${newarchive%%/)}.7z"
+  #newarchive="`date +%Y` ${newarchive%%/)}.7z"
+  [ -e "$newarchive" ] && echo "$newarchive already exists" && return 0
+  echo "Archiving $1..."
+  7z a -mx9 -t7z -xr!.DS_Store "$newarchive" "$1" || return 1
+  #SetFile -a L "$newarchive"
+  shasum "$newarchive" >> $SHASUMS
 }
 possiblydelete() {
-	[ -z "$1" ] && return 0
-	echo "Delete $1? (y/*)"
-	read -r -n 1 selection
-	if [ "$selection" == "y" ]; then
-		rm -Rf "$1"
-	fi
+  [ -z "$1" ] && return 0
+  echo "Delete $1? (y/*)"
+  read -r -n 1 selection
+  if [ "$selection" == "y" ]; then
+    rm -Rf "$1"
+  fi
 }
 
-if [ ! -e "$1" ]
-then
+if [ ! -e "$1" ]; then
   die "File not found $1"
 fi
-
 
 #szverify || die "WARNING: 7Z Verification failed."
 #shaverify || die "WARNING: SHA verification failed."

@@ -2,25 +2,24 @@
 
 pushd "$HOME/Developer/snippets" || exit 1
 
-
 # https://bluz71.github.io/2018/11/26/fuzzy-finding-in-bash-with-fzf.html#find-file-and-edit
 file=$(
   fzf --print-query \
-      --preview 'bat --color=always --line-range :500 {}'
-  )
+    --preview 'bat --color=always --line-range :500 {}'
+)
 
 code=$?
 if [ $code -eq 130 ]; then
-	popd || exit 1
-	exit 1;
+  popd || exit 1
+  exit 1
 fi
 
 if [ $code -eq 0 ]; then
-	file=$(echo "$file" | tail -n1)
-	pbcopy < "$file"
+  file=$(echo "$file" | tail -n1)
+  pbcopy < "$file"
 
-	popd || exit 1
-	exit 0
+  popd || exit 1
+  exit 0
 fi
 
 #searchterm=$(echo "$file" | sed -e 's/\ /+/g')

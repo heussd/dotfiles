@@ -3,12 +3,12 @@ set -o errexit
 set -o pipefail
 
 function openApp() {
-	echo "Launching $1"
-	open -na "$1" --args "$(pwd)" &
+  echo "Launching $1"
+  open -na "$1" --args "$(pwd)" &
 }
 
 [ -d .git ] && (
-	stree . # SourceTree opens new instances when using open
+  stree . # SourceTree opens new instances when using open
 )
 
 [ -d ".devcontainer" ] && devcontainer open && exit 0
@@ -21,6 +21,5 @@ function openApp() {
 [ -f "requirements.txt" ] && openApp "PyCharm"
 [ -f "go.mod" ] && openApp "GoLand"
 [ -f "go.work" ] && openApp "GoLand"
-
 
 read -t1 -r

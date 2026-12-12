@@ -1,6 +1,9 @@
 #!/bin/bash
 xrandr --output VGA-1 --above LVDS-1
-(sleep 5; sh ~/.fehbg) &
+(
+  sleep 5
+  sh ~/.fehbg
+) &
 
 # Load user keycodes
 #if [[ -e ~/.Xmodmap.$HOSTNAME ]]; then
@@ -19,7 +22,7 @@ glipper &
 
 # Reset audio levels
 sleep 5 && (
-	amixer set PCM 85% &
-	amixer set Headphone 95% &
-	amixer set Master 100% &
+  amixer set PCM 85% &
+  amixer set Headphone 95% &
+  amixer set Master 100% &
 )

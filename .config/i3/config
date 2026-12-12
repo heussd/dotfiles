@@ -251,7 +251,7 @@ exec --no-startup-id bash ~/goodnight
 exec --no-startup-id glipper
 #exec --no-startup-id nm-applet
 
-# Disable screen standy
+# Disable screen standby
 exec --no-startup-id xset s off
 exec --no-startup-id xset -dpms s off
 

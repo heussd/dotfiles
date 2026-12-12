@@ -1,5 +1,5 @@
 #!/bin/sh
 
-curl "http://localhost:8080/extract.php?url=$*" | \
-	jq -r .content | \
-	w3m -T text/html
+curl "http://localhost:8080/extract.php?url=$*" \
+  | jq -r .content \
+  | w3m -T text/html

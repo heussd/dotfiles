@@ -1,5 +1,4 @@
-
-#!/bin/sh
+#!/bin/bash
 
 url="$1"
 title="$2"
@@ -9,10 +8,9 @@ title=$(echo "$title" | sed -e 's/ (matches.*$//')
 
 mpvsocket="$HOME/mpvsocket"
 
-
 if [[ -e "$mpvsocket" ]]; then
-	echo loadfile \"$url\" append-play >> "$mpvsocket"
-	exit 0
+  echo loadfile \"$url\" append-play >> "$mpvsocket"
+  exit 0
 fi
 
 mpv --input-ipc-server=$mpvsocket "$url" &> /dev/null &

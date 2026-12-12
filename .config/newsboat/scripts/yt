@@ -9,5 +9,4 @@ baseUrl="https://www.youtube.com/feeds/videos.xml"
 query="$baseUrl"
 [[ -n $channel ]] && query="$query?channel_id=$channel"
 
-
 curl --fail "$query"

@@ -110,7 +110,7 @@
   </item>
   <menu id="bin" label="_bin" execute="obBins ~/bin" />
   <menu id="downloads" label="_downloads" execute="obDirMenu ~/downloads" />
-  <menu id="hda" label="_h_da" execute="obDirMenu ~/h_da" />
+  <menu id="had" label="_h_da" execute="obDirMenu ~/h_da" />
 
   <separator label="Applications" />
   <menu id="menu-internet"/>

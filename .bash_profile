@@ -3,20 +3,19 @@
 
 # https://github.com/mathiasbynens/dotfiles/blob/master/.exports
 # Increase Bash history size. Allow 32³ entries; the default is 500.
-export HISTSIZE='32768';
-export HISTFILESIZE="${HISTSIZE}";
+export HISTSIZE='32768'
+export HISTFILESIZE="${HISTSIZE}"
 # Omit duplicates and commands that begin with a space from history.
-export HISTCONTROL='ignoreboth';
+export HISTCONTROL='ignoreboth'
 
 # Case-insensitive globbing (used in pathname expansion)
-shopt -s nocaseglob;
+shopt -s nocaseglob
 
 # Append to the Bash history file, rather than overwriting it
-shopt -s histappend;
+shopt -s histappend
 
 # Autocorrect typos in path names when using `cd`
-shopt -s cdspell;
-
+shopt -s cdspell
 
 # Setup some colors to use later in interactive shell or scripts
 # Source: http://github.com/twerth/dotfiles/blob/master/etc/bashrc
@@ -38,15 +37,13 @@ export COLOR_YELLOW='\033[1;33m'
 export COLOR_GRAY='\033[1;30m'
 export COLOR_LIGHT_GRAY='\033[0;37m'
 
-
 # Colorize the Terminal
-export CLICOLOR=1;
+export CLICOLOR=1
 export LSCOLORS=ExFxCxDxBxegedabagacad
 export PS1="\[\033[36m\]\u\[\033[m\]@\[\033[32m\]\h:\[\033[33;1m\]\w\[\033[m\]\$ "
 
-
- [[ ! -d "$HOME/.bash-git-prompt" ]] && git clone https://github.com/magicmonty/bash-git-prompt "$HOME/.bash-git-prompt"
- source "$HOME/.bash-git-prompt/gitprompt.sh"
+[[ ! -d "$HOME/.bash-git-prompt" ]] && git clone https://github.com/magicmonty/bash-git-prompt "$HOME/.bash-git-prompt"
+source "$HOME/.bash-git-prompt/gitprompt.sh"
 
 # Enable and configure bash completion
 # Taken from https://gist.github.com/holywarez/578695
@@ -58,12 +55,10 @@ test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shel
 
 # Add tab completion for many Bash commands
 if which brew &> /dev/null && [ -f "$(brew --prefix)/share/bash-completion/bash_completion" ]; then
-	source "$(brew --prefix)/share/bash-completion/bash_completion";
+  source "$(brew --prefix)/share/bash-completion/bash_completion"
 elif [ -f /etc/bash_completion ]; then
-	source /etc/bash_completion;
+  source /etc/bash_completion
 fi
-
-
 
 source "$HOME/.config/shell/env"
 source "$HOME/.config/shell/aliases"
