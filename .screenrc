@@ -8,5 +8,5 @@ startup_message off
 defscrollback 1000
 
 # Blendet immer eine Statuszeile mit dem Namen des
-# aktiven Fensters ein:
+# aktiven Fensters in:
 caption always

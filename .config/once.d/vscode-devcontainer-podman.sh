@@ -10,5 +10,5 @@ updated=$(jq -e '
 		"dev.containers.dockerPath": "podman",
 		"dev.containers.dockerComposePath": "podman compose"
 	}
-' "$settings") &&
-	printf '%s\n' "$updated" > "$settings"
+' "$settings") \
+  && printf '%s\n' "$updated" > "$settings"

@@ -1,3 +1,4 @@
+#!/bin/sh
 # Remove a GIT module
 # https://stackoverflow.com/questions/1260748/how-do-i-remove-a-submodule
 

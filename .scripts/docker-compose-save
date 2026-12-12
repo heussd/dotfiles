@@ -2,20 +2,21 @@
 # "docker save" for docker-compose.yml-files. Stores all referenced images in a tar archive.
 
 while test $# -gt 0; do
-        case "$1" in
-                -f)
-                	shift
-                	ymlFile=$1
-                	shift
-                	;;
-                -o)
-                	shift
-                	tar=$1
-                	shift
-                	;;
-                *)
-                	break
-        esac
+  case "$1" in
+    -f)
+      shift
+      ymlFile=$1
+      shift
+      ;;
+    -o)
+      shift
+      tar=$1
+      shift
+      ;;
+    *)
+      break
+      ;;
+  esac
 done
 
 [ -z "$ymlFile" ] && ymlFile="docker-compose.yml"

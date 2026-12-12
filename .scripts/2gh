@@ -4,7 +4,7 @@ set -o pipefail
 set -o nounset
 
 if [ ! -d ".git" ]; then
-    git init
+  git init
 fi
 
 repository=${PWD##*/}

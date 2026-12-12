@@ -1,4 +1,4 @@
-# Reminder: rsync is stricly hierarchical
+# Reminder: rsync is strictly hierarchical
 
 # https://linux.die.net/man/1/rsync
 # exclude, - specifies an exclude pattern.

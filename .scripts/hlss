@@ -4,18 +4,18 @@ pathToWavs="$HOME/Developer/hl_text2speech/snd/"
 voice="female"
 
 if [[ ! -d $pathToWavs ]]; then
-	echo "404: $pathToWavs"
-	exit 1
+  echo "404: $pathToWavs"
+  exit 1
 fi
 
 for i in "$@"; do
-	if [[ -d $pathToWavs/$i ]]; then
-		voice=$i
-	else
-		case $i in
-			,)	sleep 0.3;;
-			.)	sleep 0.5;;
-			*)	afplay "$pathToWavs/$voice/$i.wav";;
-		esac
-	fi
+  if [[ -d $pathToWavs/$i ]]; then
+    voice=$i
+  else
+    case $i in
+      ,) sleep 0.3 ;;
+      .) sleep 0.5 ;;
+      *) afplay "$pathToWavs/$voice/$i.wav" ;;
+    esac
+  fi
 done

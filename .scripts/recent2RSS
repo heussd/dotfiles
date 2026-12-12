@@ -10,6 +10,5 @@ echo "	<link>$2</link>"
 
 find "$1" -type f -printf "%C@ <item><link>$2/%p</link><title>%p</title><description>File has been changed: %f</description></item>\\n" | sort -r | head -n 30 | sed 's/^\S* //'
 
-
 echo "</channel>"
 echo "</rss>"

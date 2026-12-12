@@ -13,13 +13,13 @@
 
 defaults write com.apple.dock persistent-apps -array
 while read -r package; do
-	case "$package" in
-		"~"*) app="$HOME${package#\~}" ;;
-		*) app="$package" ;;
-	esac
-	if [ -d "$app.app" ]; then
-		echo "$app.app"
-		defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$app.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
-	fi
+  case "$package" in
+    "~"*) app="$HOME${package#\~}" ;;
+    *) app="$package" ;;
+  esac
+  if [ -d "$app.app" ]; then
+    echo "$app.app"
+    defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$app.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
+  fi
 done < dock.txt
 killall Dock

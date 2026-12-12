@@ -13,6 +13,5 @@ query=""
 [[ -n $title ]] && query="$query #$title"
 query=$(echo "$query" | jq -sRr @uri)
 
-
 curl --fail "$url$query"
 # | ./.config/newsboat/scripts/recent-items.py

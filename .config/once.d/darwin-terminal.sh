@@ -14,7 +14,7 @@ tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
 profile_file="$tmp_dir/$PROFILE_NAME.terminal"
 
-cat > "$profile_file" <<'PROFILE'
+cat > "$profile_file" << 'PROFILE'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -53,14 +53,14 @@ cat > "$profile_file" <<'PROFILE'
 PROFILE
 
 sed -i '' \
-	-e "s/COLUMNS_PLACEHOLDER/$COLUMNS_COUNT/" \
-	-e "s/ROWS_PLACEHOLDER/$ROWS_COUNT/" \
-	"$profile_file"
+  -e "s/COLUMNS_PLACEHOLDER/$COLUMNS_COUNT/" \
+  -e "s/ROWS_PLACEHOLDER/$ROWS_COUNT/" \
+  "$profile_file"
 
 # Opening a .terminal file imports the profile (replacing one with the same
 # name) and opens a window with it. Close that extra window afterwards and
 # apply the profile to all windows that were already open.
-osascript - "$PROFILE_NAME" "$profile_file" <<'APPLESCRIPT'
+osascript - "$PROFILE_NAME" "$profile_file" << 'APPLESCRIPT'
 on run argv
 	set profileName to item 1 of argv
 	set profilePath to item 2 of argv
@@ -83,10 +83,8 @@ on run argv
 end run
 APPLESCRIPT
 
-
 # Do not restore previous sessions
 defaults write com.apple.Terminal NSQuitAlwaysKeepsWindows -bool false
-
 
 # Profile must have been opened before
 #defaults write com.apple.Terminal "Default Window Settings" "Timm"

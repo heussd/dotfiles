@@ -3,8 +3,8 @@
 
 function checkIfInstalled {
   if [ ! -x "$(command -v "$1")" ]; then
-      echo -e "$1 is required to launch this script. Install it via: \\n\\t$2"
-      exit 1
+    echo -e "$1 is required to launch this script. Install it via: \\n\\t$2"
+    exit 1
   fi
 }
 
@@ -13,7 +13,7 @@ function buildImages {
   for service in $(docker-compose "$ymlfiles" config | shyaml keys services); do
     image=$(docker-compose "$ymlfiles" config | shyaml get-value "services.$service.image")
     if [ -n "$image" ]; then
-    	DOCKER_BUILDKIT=1 docker push "$image"
+      DOCKER_BUILDKIT=1 docker push "$image"
     fi
   done
 }

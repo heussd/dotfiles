@@ -3,27 +3,26 @@ set -o errexit
 set -o pipefail
 set -o nounset
 
-
 function color() {
-	cols=$(tput cols)
-	words=${#3}
-	cols=$((cols - words - 2))
-	cols=$((cols / 2 ))
+  cols=$(tput cols)
+  words=${#3}
+  cols=$((cols - words - 2))
+  cols=$((cols / 2))
 
-	printf "\\n"
-	printf "\\e[1;%sm" "$1" # foreground color
-	printf "\\e[1;%sm" "$2" # background color
-	for ((i=0; i<= cols; i++)); do printf " "; done
-	printf "%s" "$3"
-	for ((i=0; i<= cols; i++)); do printf " "; done
-	printf "\\e[0m\\n"
-	printf "\\n"
+  printf "\\n"
+  printf "\\e[1;%sm" "$1" # foreground color
+  printf "\\e[1;%sm" "$2" # background color
+  for ((i = 0; i <= cols; i++)); do printf " "; done
+  printf "%s" "$3"
+  for ((i = 0; i <= cols; i++)); do printf " "; done
+  printf "\\e[0m\\n"
+  printf "\\n"
 }
 
 function fail() {
-	color 30 41 "This command failed: ($BASH_COMMAND)"
-	read -r
-	exit 1
+  color 30 41 "This command failed: ($BASH_COMMAND)"
+  read -r
+  exit 1
 }
 
 trap fail ERR
@@ -31,9 +30,9 @@ trap fail ERR
 gitcmd="lazygit"
 
 case "$PWD" in
-	"$HOME"|"$HOME/.config"|"$HOME/.config"/*)
-  gitcmd="$gitcmd --git-dir=$HOME/.dotfiles-bare-repo/ --work-tree=$HOME/"
-	;;
+  "$HOME" | "$HOME/.config" | "$HOME/.config"/*)
+    gitcmd="$gitcmd --git-dir=$HOME/.dotfiles-bare-repo/ --work-tree=$HOME/"
+    ;;
 esac
 
 eval "${gitcmd}"
