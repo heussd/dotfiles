@@ -52,9 +52,6 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 	# State a reference file to take last-modified date from
 	commit-refdate= "!f() { REFDATE=$(stat -f \"%Sm\" -t \"%Y-%m-%dT%H:%M:%S\" \"$1\"); shift; git commit-predate \"$REFDATE\" $*; }; f"
 
-	time-machine = "!gitk"
-	tm = "time-machine"
-
 	# https://devconnected.com/how-to-clean-up-git-branches/
 	housekeeping = "!git branch -r --merged | egrep -v \"(^\\*|master|main|dev)\" | xargs -n 1 git push --delete origin"
 
@@ -84,6 +81,53 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 	delete-merged = "!git branch --merged | grep -Ev \"(^\\*|master|main|dev)\" | xargs git branch -d"
 
 	graph = "log --graph --decorate --oneline --all"
+
+
+
+	hist = "!f() { \
+		git log --graph --color=always \
+			--format='%C(yellow)%h%C(reset) %C(green)%ad%C(reset) %C(blue)%<(14,trunc)%an%C(reset)%C(auto)%d%C(reset) %s' \
+			--date=short \"$@\" | \
+		fzf --ansi --no-sort --reverse --tiebreak=index \
+			--header 'enter: open | ctrl-y: copy hash | ctrl-/: toggle preview' \
+			--preview 'h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h' \
+			--preview-window 'down,60%' \
+			--bind 'ctrl-/:toggle-preview' \
+			--bind 'enter:execute(h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h | less -R)' \
+			--bind 'ctrl-y:execute-silent(echo {} | grep -oE \"[0-9a-f]+\" | head -n1 | tr -d \"\\n\" | (pbcopy 2>/dev/null || clip.exe 2>/dev/null || wl-copy 2>/dev/null || xclip -selection clipboard 2>/dev/null || xsel -ib 2>/dev/null))'; \
+	}; f"
+
+	# Browse the history of a single file, following renames.
+	#   git ffh path/to/file    or just `git ffh` to pick the file with fzf first.
+	# Each line shows the path the file had in that commit, so renames are visible.
+	#   enter   open that commit's diff for the file in the pager
+	#   ctrl-o  view the whole file as it was in that commit
+	#   ctrl-y  copy the commit hash to the clipboard
+	tm = "!f() { \
+		cd \"${GIT_PREFIX:-.}\"; \
+		file=\"$1\"; \
+		[ -z \"$file\" ] && file=$(git ls-files | fzf --prompt 'file> ' --preview 'cat {}'); \
+		[ -z \"$file\" ] && return; \
+		tab=$(printf '\\t'); \
+		git log --follow --name-only --color=always --date=short \
+			--format='%C(yellow)%h%C(reset)%x09%C(green)%ad%C(reset)%x09%C(blue)%<(14,trunc)%an%C(reset)%x09%s' \
+			-- \"$file\" | \
+		while IFS= read -r line; do \
+			case \"$line\" in \
+				*\"$tab\"*) c=\"$line\" ;; \
+				'') ;; \
+				*) printf '%s\\t%s\\n' \"$c\" \"$line\" ;; \
+			esac; \
+		done | \
+		fzf --ansi --no-sort --reverse --tiebreak=index --delimiter '\\t' \
+			--header 'enter: open diff | ctrl-o: file at commit | ctrl-y: copy hash | ctrl-/: toggle preview' \
+			--preview 'git show --color=always {1} -- :/{5}' \
+			--preview-window 'down,60%' \
+			--bind 'ctrl-/:toggle-preview' \
+			--bind 'enter:execute(git show --color=always {1} -- :/{5} | less -R)' \
+			--bind 'ctrl-o:execute(git show {1}:{5} | less)' \
+			--bind 'ctrl-y:execute-silent(printf %s {1} | (pbcopy 2>/dev/null || clip.exe 2>/dev/null || wl-copy 2>/dev/null || xclip -selection clipboard 2>/dev/null || xsel -ib 2>/dev/null))'; \
+	}; f"
 [include]
 	path = ~/.config/git/git-over-ssh-enabled
 [help]
