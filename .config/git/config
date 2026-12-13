@@ -19,12 +19,17 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 [diff]
   tool = vscode
 [difftool "vscode"]
-  cmd = code --wait --diff $LOCAL $REMOTE
+  cmd = code --wait --diff \"$LOCAL\" \"$REMOTE\"
+[difftool]
+  prompt = false
 [merge]
   tool = vscode
 [mergetool "vscode"]
-  cmd = code --wait $MERGED
-  cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+  cmd = code --wait --merge \"$REMOTE\" \"$LOCAL\" \"$BASE\" \"$MERGED\"
+  trustExitCode = false
+[mergetool]
+  prompt = false
+  keepBackup = false
 
 
 [alias]
