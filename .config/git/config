@@ -7,23 +7,55 @@
 	smudge = git-lfs smudge -- %f
 	required = true
 	process = git-lfs filter-process
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/work
 [core]
 	excludesfile = ~/.config/git/global-ignore
-
-
-change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --env-filter \"if [[ \\\"$`echo $VAR`\\\" = '$OLD' ]]; then export $VAR='$NEW'; fi\" $@; }; f "
-
-
-[core]
-  editor = vim
+	editor = vim
+	pager = ~/.config/git/scripts/delta-auto
+[interactive]
+	diffFilter = ~/.config/git/scripts/delta-auto --color-only
+[delta]
+	# Light/dark is picked by scripts/delta-auto (follows macOS appearance)
+	hunk-header-style = file line-number syntax
+	navigate = true
+	side-by-side = true
+	line-numbers = true
+[delta "dark-mode"]
+	syntax-theme = Visual Studio Dark+
+	minus-style = syntax "#3f2226"
+	minus-emph-style = syntax "#7a2f37"
+	plus-style = syntax "#1f3a27"
+	plus-emph-style = syntax "#2e6b3f"
+	line-numbers-zero-style = "#6b7280"
+	line-numbers-minus-style = "#f28b82"
+	line-numbers-plus-style = "#81c995"
+	file-style = bold "#e5c07b"
+	file-decoration-style = "#e5c07b" ul
+	hunk-header-decoration-style = "#61afef" box
+[delta "light-mode"]
+	syntax-theme = GitHub
+	minus-style = syntax "#ffebe9"
+	minus-emph-style = syntax "#ffc0ba"
+	plus-style = syntax "#dafbe1"
+	plus-emph-style = syntax "#abf2bc"
+	line-numbers-zero-style = "#8c959f"
+	line-numbers-minus-style = "#cf222e"
+	line-numbers-plus-style = "#1a7f37"
+	file-style = bold "#9a6700"
+	file-decoration-style = "#9a6700" ul
+	hunk-header-decoration-style = "#0969da" box
 [diff]
   tool = vscode
+  algorithm = histogram
+  colorMoved = default
 [difftool "vscode"]
   cmd = code --wait --diff \"$LOCAL\" \"$REMOTE\"
 [difftool]
   prompt = false
 [merge]
   tool = vscode
+  conflictstyle = zdiff3
 [mergetool "vscode"]
   cmd = code --wait --merge \"$REMOTE\" \"$LOCAL\" \"$BASE\" \"$MERGED\"
   trustExitCode = false
@@ -38,9 +70,9 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 	head = log -1
 	co = checkout
 	s = status
-	hist = log --all --decorate --oneline --graph
 	whatsnew = diff --stat --cached
-	ref-ignore = !sh -c 'curl https://raw.githubusercontent.com/github/gitignore/master/'$1'.gitignore >> .gitignore'
+	# git ref-ignore Python  -> appends GitHub's Python.gitignore (fails cleanly on unknown names)
+	ref-ignore = "!f() { t=$(curl -fsSL \"https://raw.githubusercontent.com/github/gitignore/main/$1.gitignore\") && printf '%s\\n' \"$t\" >> .gitignore || echo \"No template named '$1'\" >&2; }; f"
 	# https://davidwalsh.name/more-awesome-git-aliases
 	branches = "!$HOME/.scripts/git-branches"
 	my-branches = "!git branches | grep \"$(git config user.name)\""
@@ -58,9 +90,8 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 	commit-refdate= "!f() { REFDATE=$(stat -f \"%Sm\" -t \"%Y-%m-%dT%H:%M:%S\" \"$1\"); shift; git commit-predate \"$REFDATE\" $*; }; f"
 
 	# https://devconnected.com/how-to-clean-up-git-branches/
-	housekeeping = "!git branch -r --merged | egrep -v \"(^\\*|master|main|dev)\" | xargs -n 1 git push --delete origin"
-
-	f = fuzzy
+	# Lists merged branches on origin and asks before deleting them.
+	housekeeping = "!f() { b=$(git branch -r --merged | grep '^ *origin/' | grep -Ev '(HEAD|/master$|/main$|/dev$)' | sed 's#^ *origin/##'); [ -z \"$b\" ] && { echo 'Nothing to delete.'; return; }; echo \"$b\"; printf 'Delete these branches on origin? [y/N] '; read a; [ \"$a\" = y ] && echo \"$b\" | xargs -n 1 git push --delete origin; }; f"
 
 	sync = "!git pull && git push"
 
@@ -72,10 +103,10 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 
 	vimi = "!git vim && git i"
 
-	defrag = "!git reflog expire --all --expire=now; git gc --prune=now --aggressive; git rm --cached -r .; git reset --hard"
+	defrag = "!git reflog expire --all --expire=now && git gc --prune=now --aggressive && git add --renormalize ."
 
-	# https://stackoverflow.com/questions/12809951/git-cannot-undo-modified-files#12815013
-	renormalize = "!git rm --cached -r .; git reset --hard"
+	# Re-apply .gitattributes (line endings, LFS) without touching uncommitted work
+	renormalize = add --renormalize .
 
 	# https://stackoverflow.com//questions/7124914/how-to-search-a-git-repository-by-commit-message#answer-7125014
 	find = log --pretty=\"format:%Cgreen%H %Cblue%s\" --name-status --grep
@@ -95,10 +126,10 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 			--date=short \"$@\" | \
 		fzf --ansi --no-sort --reverse --tiebreak=index \
 			--header 'enter: open | ctrl-y: copy hash | ctrl-/: toggle preview' \
-			--preview 'h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h' \
+			--preview 'h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h | ~/.config/git/scripts/delta-auto --width=$FZF_PREVIEW_COLUMNS' \
 			--preview-window 'down,60%' \
 			--bind 'ctrl-/:toggle-preview' \
-			--bind 'enter:execute(h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h | less -R)' \
+			--bind 'enter:execute(h=$(echo {} | grep -oE \"[0-9a-f]+\" | head -n1); [ -n \"$h\" ] && git show --stat -p --color=always $h | ~/.config/git/scripts/delta-auto --paging=always --pager=\"less -R\")' \
 			--bind 'ctrl-y:execute-silent(echo {} | grep -oE \"[0-9a-f]+\" | head -n1 | tr -d \"\\n\" | (pbcopy 2>/dev/null || clip.exe 2>/dev/null || wl-copy 2>/dev/null || xclip -selection clipboard 2>/dev/null || xsel -ib 2>/dev/null))'; \
 	}; f"
 
@@ -126,10 +157,10 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 		done | \
 		fzf --ansi --no-sort --reverse --tiebreak=index --delimiter '\\t' \
 			--header 'enter: open diff | ctrl-o: file at commit | ctrl-y: copy hash | ctrl-/: toggle preview' \
-			--preview 'git show --color=always {1} -- :/{5}' \
+			--preview 'git show --color=always {1} -- :/{5} | ~/.config/git/scripts/delta-auto --width=$FZF_PREVIEW_COLUMNS' \
 			--preview-window 'down,60%' \
 			--bind 'ctrl-/:toggle-preview' \
-			--bind 'enter:execute(git show --color=always {1} -- :/{5} | less -R)' \
+			--bind 'enter:execute(git show --color=always {1} -- :/{5} | ~/.config/git/scripts/delta-auto --paging=always --pager=\"less -R\")' \
 			--bind 'ctrl-o:execute(git show {1}:{5} | less)' \
 			--bind 'ctrl-y:execute-silent(printf %s {1} | (pbcopy 2>/dev/null || clip.exe 2>/dev/null || wl-copy 2>/dev/null || xclip -selection clipboard 2>/dev/null || xsel -ib 2>/dev/null))'; \
 	}; f"
@@ -145,9 +176,18 @@ change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --en
 [init]
 	defaultBranch = main
 [branch]
-	# https://stevenharman.net/git-pull-with-automatic-rebase
-	autosetuprebase = always
+	sort = -committerdate
 [rebase]
 	autoStash = true
+	autosquash = true
+	updateRefs = true
+[rerere]
+	enabled = true
+[fetch]
+	prune = true
+[tag]
+	sort = version:refname
+[column]
+	ui = auto
 [push]
 	autoSetupRemote = true

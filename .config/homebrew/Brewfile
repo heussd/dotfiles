@@ -11,6 +11,7 @@ brew "btop"
 brew "eza"
 brew "lazydocker"
 brew "lazygit"
+brew "git-delta"
 brew "docker-compose"
 
 

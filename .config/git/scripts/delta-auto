@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run delta with colours matching the current system appearance.
+# delta's own background detection fails inside tmux and fzf previews,
+# so ask macOS instead; elsewhere fall back to delta's auto-detection.
+if [ "$(uname)" = Darwin ]; then
+  if defaults read -g AppleInterfaceStyle 2> /dev/null | grep -q Dark; then
+    exec delta --dark --features=dark-mode "$@"
+  else
+    exec delta --light --features=light-mode "$@"
+  fi
+fi
+exec delta "$@"

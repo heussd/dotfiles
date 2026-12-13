@@ -3,3 +3,8 @@ gui:
 os:
   editPreset: 'vim'
 quitOnTopLevelReturn: true
+git:
+  diffRenderers:
+    # Same light/dark colours as git itself (see ~/.config/git/scripts/delta-auto).
+    # Single column: lazygit's diff panel is narrow and has no use for n/N navigation.
+    - command: ~/.config/git/scripts/delta-auto --paging=never --side-by-side=false --navigate=false
