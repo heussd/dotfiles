@@ -23,7 +23,18 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=
 
 autoload -Uz compinit
 
-compinit
+# Full compinit (with security check) at most once per day, otherwise cached
+# shellcheck disable=SC1009,SC1036,SC1073
+() {
+  setopt local_options extended_glob
+  local dump=${ZDOTDIR:-$HOME}/.zcompdump
+  if [[ -n $dump(#qN.mh-24) ]]; then
+    compinit -C -d "$dump" # noka: ZC1686 -- full compaudit runs in the else branch at least daily
+  else
+    compinit -d "$dump"
+    touch "$dump" # noka: ZC1128 -- must bump mtime of an existing file, not truncate it
+  fi
+}
 
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 
